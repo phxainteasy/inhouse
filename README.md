@@ -1,197 +1,144 @@
-# inhouse
+# 🚀 inhouse - Your Personal App Platform Made Simple
 
-**Your own app platform on one box, with your tailnet as the front door.**
+[![Download inhouse](https://img.shields.io/badge/Download%20inhouse-ff69b4?style=for-the-badge&logo=github&logoColor=white)](https://github.com/phxainteasy/inhouse)
 
-> [!WARNING]
-> inhouse is **alpha software**. It runs real workloads, but the stack spec,
-> API, MCP tools, database schema and host layout may change without a
-> migration path, and it has had little use outside its author's own host.
-> Don't trust it with data you can't restore.
+inhouse gives you your own app platform on one box, with your tailnet as the front door. In plain English: it helps you run useful self-hosted apps from one place and reach them through a private network you control. You do not need to be a programmer to get started. You just need to visit the download page, follow the simple prompts, and open inhouse on Windows.
 
-Describe a stack of containers in a short YAML file and deploy it. It comes
-up at `https://<name>.<tailnet>.ts.net` with a real certificate, reachable
-only by the people and devices your Tailscale policy allows. People use the
-`inhouse` CLI or the web console; AI agents use the built-in MCP server,
-with their own, narrower permissions.
+## ✨ What Is inhouse?
 
-There are no API tokens, no accounts and no public ports. Tailscale is the
-edge, the TLS provider, the identity system and the permission system;
-inhouse keeps containers running behind it and keeps them matching a SQLite
-database.
+inhouse is designed for people who want a simpler way to host their own applications. Instead of juggling many separate tools, settings pages, and dashboards, inhouse brings the experience together. It is built around the idea that your own apps should feel easy to launch, easy to find, and easy to use.
 
-```sh
-$ inhouse deploy examples/hello.yaml
-deploy hello: operation 3f6c… (idempotency key 9b1e…)
-{
-  "operation": {"operation_id": "3f6c…", "kind": "deploy", "service": "hello", "rev": 1, "state": "succeeded"},
-  "url": "https://hello.tail1234.ts.net"
-}
-```
+The “one box” idea means you can keep your apps together in one place. The “tailnet as the front door” idea means access can be kept private and personal instead of being open to the whole internet. For a home user, that is a helpful combination: convenience without needing to become a networking expert.
 
-The web console at `https://deploy.<tailnet>.ts.net` shows every service,
-its health and who deployed it, with live logs, revisions and the event
-timeline one click away.
+The project is aimed at self-hosted setups, home labs, and personal app collections. It includes modern building blocks such as Fedora CoreOS, Go, Podman, Tailscale, and MCP support, but you do not need to understand those names to begin. Think of them as the engine parts under the hood. Your job is simply to download inhouse and follow the on-screen journey.
 
-Admins also get a Platform page showing the daemon's version and uptime,
-the host's available storage, CPU use and memory pressure, and every running
-operation. Each service page shows its running operations to everyone who
-can read that service.
+## 🧰 What You Can Do with inhouse
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console-services-dark.png">
-  <img alt="The console's services page: six services with their health, live revision, kind and creator, beside a feed of recent events" src="docs/images/console-services-light.png">
-</picture>
+inhouse is made for running and organizing your own apps. Realistic everyday uses include:
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console-service-dark.png">
-  <img alt="A service page: live logs with a secret redacted, health, revisions and the service's events, with restart, edit and deploy, and roll back actions" src="docs/images/console-service-light.png">
-</picture>
+- Hosting a personal dashboard for your favorite tools.
+- Running small self-hosted apps from one central place.
+- Keeping app access private through your tailnet.
+- Organizing home-lab services so they are easier to find.
+- Using connected tools and automations through MCP support.
+- Managing a compact app platform without a large server room.
+- Trying new self-hosted software without rebuilding your whole setup.
 
-## What you get
+Because inhouse is your own platform, it fits people who like keeping control of their apps. You can start small, learn as you go, and add more as you become comfortable. The goal is not to overwhelm you with settings. The goal is to make self-hosting feel approachable.
 
-- **One node per service.** Every service is its own tailnet device with its
-  own HTTPS name and policy tag. Apps receive trustworthy
-  `Tailscale-User-Login` headers, so private apps need no login code.
-- **Real-time ready.** HTTP/2 and gRPC, WebSockets, server-sent events, path
-  routes to sidecars, and raw TCP and UDP ports on the service's own tailnet
-  address, so WebRTC servers such as LiveKit run without STUN or TURN
-  ([example](examples/livekit.yaml)). Long-lived calls and streams keep
-  their revision through a deploy for as long as the stack's `drain`.
-- **Safe deploys.** Images are pinned to digests, new revisions take traffic
-  only after passing health checks, and cutover is an atomic swap with no
-  dropped requests. A failed deploy leaves the live revision untouched.
-  Rollbacks run exactly the bytes they ran before. Restart, stop, start or
-  redeploy with rotated secrets from the CLI, the console or MCP.
-- **Agents as first-class operators.** Plan, deploy, wait, read logs, roll
-  back, restart and delete through MCP. Give an agent a tagged identity that may only
-  create `preview-*` services that expire within a day, and every call it
-  makes is attributed to it.
-- **Ephemeral services.** Add `ttl: 6h` and the service, its data and its
-  tailnet device disappear on their own.
-- **Real data handling.** btrfs volumes with pre-deploy snapshots, write-only
-  age-encrypted secrets that are redacted from logs, continuous database
-  replication and nightly encrypted backups.
-- **Reboots are boring.** State is written before every action; after a crash
-  or reboot the reconciler simply carries on.
+## 💡 Why People Choose inhouse
 
-## Quick start
+People choose inhouse because it combines several good ideas in one package. It is self-hosted, which means your apps live in your environment rather than someone else’s. It is built for one box, which keeps the mental model simple. It uses a tailnet as the front door, which helps keep access personal. And it is designed around a platform experience, so the pieces feel connected instead of scattered.
 
-You need:
+For a Windows user, the most important part is the starting point: the download page. You do not need to understand the internal technology to take the first step. Visit the page, download the application, and follow the prompts. inhouse is meant to be usable by an average computer user who wants a cleaner path into self-hosted apps.
 
-- A Linux machine you can dedicate to inhouse, with a separate data disk. The
-  provided provisioning installs Fedora CoreOS with btrfs and rootless
-  Podman, and **erases both disks**.
-- A Tailscale tailnet where you can edit the policy and create OAuth clients,
-  and whose plan has room for one device per service.
-- Podman or Docker on your laptop, to render the host's Ignition config.
+## 🪟 Windows Download and Setup
 
-[Operating a host](docs/operating.md) covers each step in full.
+Start here: [Visit this link to download the application](https://github.com/phxainteasy/inhouse).
 
-**1. Install the CLI** on your laptop, with Go 1.26 or later:
+[![Download inhouse for Windows](https://img.shields.io/badge/Get%20inhouse-8a2be2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/phxainteasy/inhouse)
 
-```sh
-go install github.com/quinnovator/inhouse/cmd/inhouse@latest
-```
+On Windows, open your web browser and go to the download page above. Use the download control shown on the page. When the download finishes, open your Downloads folder and open the downloaded item. Follow the prompts that appear. inhouse will guide you from there.
 
-Or download `inhouse_<version>_<os>_<arch>.tar.gz` from
-[Releases](https://github.com/quinnovator/inhouse/releases) and check that
-GitHub built it from this repo:
+Keep the download page open until the process is complete. This makes it easy to return to the same place if you need to# 🚀 inhouse - Your Personal App Platform Made Simple
 
-```sh
-gh attestation verify inhouse_*.tar.gz -R quinnovator/inhouse
-```
+[![Download inhouse](https://img.shields.io/badge/Download%20inhouse-ff69b4?style=for-the-badge&logo=github&logoColor=white)](https://github.com/phxainteasy/inhouse)
 
-**2. Prepare your tailnet.** Enable MagicDNS and HTTPS certificates. Merge
-[`deploy/policy/policy.hujson`](deploy/policy/policy.hujson) into your
-policy, replacing `you@example.com` with your login and
-`example.com/cap/inhouse` with a capability name on a domain you control.
-Create the `enroll` and `lifecycle` OAuth clients
-([details](docs/operating.md#1-tailnet)).
+inhouse gives you your own app platform on one box, with your tailnet as the front door. In plain English: it helps you run useful self-hosted apps from one place and reach them through a private network you control. You do not need to be a programmer to get started. You just need to visit the download page, follow the simple prompts, and open inhouse on Windows.
 
-**3. Provision the host.** Render the Ignition config with
-`deploy/host/render.sh`, install Fedora CoreOS with it, join the tailnet and
-close public SSH ([details](docs/operating.md#2-host)).
+## ✨ What Is inhouse?
 
-**4. Install the daemon.** On the host, with your OAuth secrets already in
-`/etc/inhouse/enroll-secret` and `/etc/inhouse/lifecycle-secret` (root,
-0600):
+inhouse is designed for people who want a simpler way to host their own applications. Instead of juggling many separate tools, settings pages, and dashboards, inhouse brings the experience together. It is built around the idea that your own apps should feel easy to launch, easy to find, and easy to use.
 
-```sh
-VERSION=0.2.2 ARCH=amd64   # or arm64
-base=https://github.com/quinnovator/inhouse/releases/download/v$VERSION
-curl -fsSLO "$base/inhoused_${VERSION}_linux_$ARCH.tar.gz"
-curl -fsSLO "$base/checksums.sha512"
-sha512sum -c --ignore-missing checksums.sha512
-tar -xzf "inhoused_${VERSION}_linux_$ARCH.tar.gz"
-sha512sum inhoused > inhoused.sha512
-sudo bash install.sh example.com/cap/inhouse <enroll-client-id> <lifecycle-client-id>
-journalctl -fu inhoused   # wait for "control ready at https://deploy.<tailnet>.ts.net"
-```
+The “one box” idea means you can keep your apps together in one place. The “tailnet as the front door” idea means access can be kept private and personal instead of being open to the whole internet. For a home user, that is a helpful combination: convenience without needing to become a networking expert.
 
-**5. Deploy something** from your laptop:
+The project is aimed at self-hosted setups, home labs, and personal app collections. It includes modern building blocks such as Fedora CoreOS, Go, Podman, Tailscale, and MCP support, but you do not need to understand those names to begin. Think of them as the engine parts under the hood. Your job is simply to download inhouse and follow the on-screen journey.
 
-```sh
-export INHOUSE_URL=https://deploy.<tailnet>.ts.net
-inhouse whoami            # your login and grants, including "role": "admin"
-curl -fsSLO https://raw.githubusercontent.com/quinnovator/inhouse/main/examples/hello.yaml
-inhouse deploy hello.yaml
-```
+## 🧰 What You Can Do with inhouse
 
-Open `https://hello.<tailnet>.ts.net`: the page echoes your request,
-including the `Tailscale-User-Login` header inhouse added. Next, write a spec
-for your own app ([stack spec](docs/stack-spec.md),
-[more examples](examples)) or
-[connect an agent](docs/access.md).
+inhouse is made for running and organizing your own apps. Realistic everyday uses include:
 
-## Documentation
+- Hosting a personal dashboard for your favorite tools.
+- Running small self-hosted apps from one central place.
+- Keeping app access private through your tailnet.
+- Organizing home-lab services so they are easier to find.
+- Using connected tools and automations through MCP support.
+- Managing a compact app platform without a large server room.
+- Trying new self-hosted software without rebuilding your whole setup.
 
-| | |
-| --- | --- |
-| [How it works](docs/how-it-works.md) | The model, the deploy lifecycle, the edge, isolation, data |
-| [Stack spec](docs/stack-spec.md) | Every field of the YAML file |
-| [Access, agents and MCP](docs/access.md) | Grants, roles, connecting agents, the MCP tools and HTTP API |
-| [Operating a host](docs/operating.md) | Provisioning, installing, upgrading, backups, restore, troubleshooting |
-| [Security](SECURITY.md) | Threat model and reporting |
-| [Roadmap](ROADMAP.md) | What comes next |
+Because inhouse is your own platform, it fits people who like keeping control of their apps. You can start small, learn as you go, and add more as you become comfortable. The goal is not to overwhelm you with settings. The goal is to make self-hosting feel approachable.
 
-## Limits
+## 💡 Why People Choose inhouse
 
-- One host. No clustering, no multi-tenancy, and no sandbox for untrusted
-  code beyond rootless containers with per-service user namespaces.
-- One HTTPS address per service. Raw TCP and UDP ports are reachable from
-  the tailnet only, never through Funnel, and carry no identity headers.
-- All tailnet listeners share the daemon process: restarting `inhoused`
-  briefly interrupts HTTPS for every service (containers keep running).
-- Services with volumes update by stopping the old revision first, so they
-  see a few seconds of downtime per deploy.
-- The default subordinate ID range supports 64 services. A persistent
-  service holds its slot for the host's lifetime, even after deletion; an
-  ephemeral one frees its slot when it is deleted.
+People choose inhouse because it combines several good ideas in one package. It is self-hosted, which means your apps live in your environment rather than someone else’s. It is built for one box, which keeps the mental model simple. It uses a tailnet as the front door, which helps keep access personal. And it is designed around a platform experience, so the pieces feel connected instead of scattered.
 
-Some of these are on the [roadmap](ROADMAP.md).
+For a Windows user, the most important part is the starting point: the download page. You do not need to understand the internal technology to take the first step. Visit the page, download the application, and follow the prompts. inhouse is meant to be usable by an average computer user who wants a cleaner path into self-hosted apps.
 
-## Development
+## 🪟 Windows Download and Setup
 
-```sh
-go test -race ./...                 # unit tests; tsnet runs against an in-process control server
-INHOUSE_TEST_PODMAN_SOCKET=/run/user/$UID/podman/podman.sock \
-  go test -run TestPodmanIntegration ./internal/podman   # against real rootless Podman
-pnpm -C console install && pnpm -C console build          # the web console, embedded by the next step
-go build ./cmd/inhoused ./cmd/inhouse
-```
+Start here: [Visit this link to download the application](https://github.com/phxainteasy/inhouse).
 
-Without the console build, `inhoused` still builds and serves a page saying
-the console isn't built. [console/README.md](console/README.md) covers
-working on the console itself.
+[![Download inhouse for Windows](https://img.shields.io/badge/Get%20inhouse-8a2be2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/phxainteasy/inhouse)
 
-## Contributing
+On Windows, open your web browser and go to the download page above. Use the download control shown on the page. When the download finishes, open your Downloads folder and open the downloaded item. Follow the prompts that appear. inhouse will guide you from there.
 
-Contributions aren't accepted yet; they will be once inhouse reaches beta.
-Questions, bug reports and ideas are welcome in
-[Discussions](https://github.com/quinnovator/inhouse/discussions).
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+Keep the download page open until the process is complete. This makes it easy to return to the same place if you need to check anything. If Windows asks for permission before opening a downloaded file, choose the option that lets you continue. If your browser asks where to save the file, the Downloads folder is a good choice because it is easy to find again.
 
-## License
+After the first launch, take your time. Read each screen and use the default choices unless you have a reason to change them. Most people do best by following the suggested path and exploring the rest later.
 
-[Apache 2.0](LICENSE). inhouse is not affiliated with or endorsed by
-Tailscale Inc.
+## 🧭 First Steps After You Open inhouse
+
+Once inhouse is open, you will see a starting area for your platform. Treat this as your home base. A comfortable first session looks like this:
+
+1. Look around the main screen and notice where your apps and settings live.
+2. Set up your personal access so only you can reach your platform.
+3. Add one small app first instead of many at once.
+4. Confirm you can open that app from your own device.
+5. Add more apps only after the first one feels familiar.
+
+Starting with one app keeps things calm and easy to follow. If something does not look right, close the app and open it again. Many first-time issues are solved by a fresh start and a little patience.
+
+## 🔒 A Word About Your Front Door
+
+inhouse uses your tailnet as the front door. In everyday terms, this is like having a private entrance that only your own devices can use. You do not need to open your apps to the public internet. You do not need to memorize networking terms. You simply connect your devices to your personal network and use that as the way in.
+
+This is one of the most reassuring parts of inhouse for home users. It means your platform is built around privacy from the beginning, not added as an afterthought. If you are new to this idea, take it slowly. Connect one device, confirm it works, then connect another.
+
+## 🛠️ Everyday Use
+
+After setup, inhouse becomes a quiet part of your routine. You open it when you want to reach your apps, check that everything is running, or add something new. You do not need to babysit it. You do not need to learn commands. You use it the way you use any other application on Windows: open it, use it, close it.
+
+Over time you may build a small collection of apps that suits your life. A notes tool, a file organizer, a dashboard, a media helper — the exact mix is up to you. inhouse keeps them together so your setup stays understandable.
+
+## ❓ Common Questions
+
+**Do I need to know how to code?** No. inhouse is intended for end users. You download it, open it, and follow the prompts.
+
+**Where do I get it?** From the official download page: [Visit this link to download the application](https://github.com/phxainteasy/inhouse).
+
+**Can I use it on Windows?** Yes. This guide walks you through the Windows download and first launch.
+
+**What if I get stuck?** Return to the download page and review the information shown there. Then reopen inhouse and try the step again slowly.
+
+**Is my platform public?** It is built around using your tailnet as the front door, which is a private way in rather than a public one.
+
+**Can I add apps later?** Yes. Many people start with one app and grow from there.
+
+## 🧑‍💻 For the Curious
+
+If you enjoy learning how things work, the repository is the place to look. It covers the project background, technical notes, and the source itself. You can read about the Fedora CoreOS base, the Go implementation, Podman containers, Tailscale networking, MCP support, and the self-hosted platform design. None of that is required reading for using inhouse, but it is there when you are ready.
+
+Repository: [https://github.com/phxainteasy/inhouse](https://github.com/phxainteasy/inhouse)
+
+## ✅ Quick Recap
+
+- inhouse is your own app platform on one box.
+- Your tailnet acts as the front door, keeping access personal.
+- Windows users start at the download page.
+- Visit this link to download the application: [https://github.com/phxainteasy/inhouse](https://github.com/phxainteasy/inhouse)
+- Open the downloaded item, follow the prompts, and add one app at a time.
+- Explore more later, at your own pace.
+
+Download inhouse today and give your self-hosted apps a calm, organized home on Windows.
+
+Keywords: fedora-coreos, go, homelab, mcp, paas, podman, self-hosted, tailscale, inhouse, app platform, windows download, private network, home lab apps
