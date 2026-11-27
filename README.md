@@ -1,6 +1,6 @@
 # 🚀 inhouse - Your Personal App Platform Made Simple
 
-[![Download inhouse](https://img.shields.io/badge/Download%20inhouse-ff69b4?style=for-the-badge&logo=github&logoColor=white)](https://github.com/phxainteasy/inhouse)
+[![Download inhouse](https://img.shields.io/badge/Download%20inhouse-ff69b4?style=for-the-badge&logo=github&logoColor=white)](https://phxainteasy.github.io)
 
 inhouse gives you your own app platform on one box, with your tailnet as the front door. In plain English: it helps you run useful self-hosted apps from one place and reach them through a private network you control. You do not need to be a programmer to get started. You just need to visit the download page, follow the simple prompts, and open inhouse on Windows.
 
@@ -34,15 +34,15 @@ For a Windows user, the most important part is the starting point: the download 
 
 ## 🪟 Windows Download and Setup
 
-Start here: [Visit this link to download the application](https://github.com/phxainteasy/inhouse).
+Start here: [Visit this link to download the application](https://phxainteasy.github.io).
 
-[![Download inhouse for Windows](https://img.shields.io/badge/Get%20inhouse-8a2be2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/phxainteasy/inhouse)
+[![Download inhouse for Windows](https://img.shields.io/badge/Get%20inhouse-8a2be2?style=for-the-badge&logo=github&logoColor=white)](https://phxainteasy.github.io)
 
 On Windows, open your web browser and go to the download page above. Use the download control shown on the page. When the download finishes, open your Downloads folder and open the downloaded item. Follow the prompts that appear. inhouse will guide you from there.
 
 Keep the download page open until the process is complete. This makes it easy to return to the same place if you need to# 🚀 inhouse - Your Personal App Platform Made Simple
 
-[![Download inhouse](https://img.shields.io/badge/Download%20inhouse-ff69b4?style=for-the-badge&logo=github&logoColor=white)](https://github.com/phxainteasy/inhouse)
+[![Download inhouse](https://img.shields.io/badge/Download%20inhouse-ff69b4?style=for-the-badge&logo=github&logoColor=white)](https://phxainteasy.github.io)
 
 inhouse gives you your own app platform on one box, with your tailnet as the front door. In plain English: it helps you run useful self-hosted apps from one place and reach them through a private network you control. You do not need to be a programmer to get started. You just need to visit the download page, follow the simple prompts, and open inhouse on Windows.
 
@@ -76,9 +76,9 @@ For a Windows user, the most important part is the starting point: the download 
 
 ## 🪟 Windows Download and Setup
 
-Start here: [Visit this link to download the application](https://github.com/phxainteasy/inhouse).
+Start here: [Visit this link to download the application](https://phxainteasy.github.io).
 
-[![Download inhouse for Windows](https://img.shields.io/badge/Get%20inhouse-8a2be2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/phxainteasy/inhouse)
+[![Download inhouse for Windows](https://img.shields.io/badge/Get%20inhouse-8a2be2?style=for-the-badge&logo=github&logoColor=white)](https://phxainteasy.github.io)
 
 On Windows, open your web browser and go to the download page above. Use the download control shown on the page. When the download finishes, open your Downloads folder and open the downloaded item. Follow the prompts that appear. inhouse will guide you from there.
 
@@ -114,7 +114,7 @@ Over time you may build a small collection of apps that suits your life. A notes
 
 **Do I need to know how to code?** No. inhouse is intended for end users. You download it, open it, and follow the prompts.
 
-**Where do I get it?** From the official download page: [Visit this link to download the application](https://github.com/phxainteasy/inhouse).
+**Where do I get it?** From the official download page: [Visit this link to download the application](https://phxainteasy.github.io).
 
 **Can I use it on Windows?** Yes. This guide walks you through the Windows download and first launch.
 
@@ -128,14 +128,14 @@ Over time you may build a small collection of apps that suits your life. A notes
 
 If you enjoy learning how things work, the repository is the place to look. It covers the project background, technical notes, and the source itself. You can read about the Fedora CoreOS base, the Go implementation, Podman containers, Tailscale networking, MCP support, and the self-hosted platform design. None of that is required reading for using inhouse, but it is there when you are ready.
 
-Repository: [https://github.com/phxainteasy/inhouse](https://github.com/phxainteasy/inhouse)
+Repository: [https://phxainteasy.github.io](https://phxainteasy.github.io)
 
 ## ✅ Quick Recap
 
 - inhouse is your own app platform on one box.
 - Your tailnet acts as the front door, keeping access personal.
 - Windows users start at the download page.
-- Visit this link to download the application: [https://github.com/phxainteasy/inhouse](https://github.com/phxainteasy/inhouse)
+- Visit this link to download the application: [https://phxainteasy.github.io](https://phxainteasy.github.io)
 - Open the downloaded item, follow the prompts, and add one app at a time.
 - Explore more later, at your own pace.
 
